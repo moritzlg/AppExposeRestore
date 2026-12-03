@@ -100,18 +100,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     private func applyPresentation() {
+        _ = NSApp.setActivationPolicy(.accessory)
         if preferences.showMenuBarIcon {
             showStatusItem()
-            _ = NSApp.setActivationPolicy(.accessory)
-        } else if NSApp.setActivationPolicy(.regular) {
-            if let statusItem {
-                NSStatusBar.system.removeStatusItem(statusItem)
-                self.statusItem = nil
-            }
-        } else {
-            preferences.showMenuBarIcon = true
-            showStatusItem()
-            settingsWindow?.syncControls()
+        } else if let statusItem {
+            NSStatusBar.system.removeStatusItem(statusItem)
+            self.statusItem = nil
         }
     }
 
